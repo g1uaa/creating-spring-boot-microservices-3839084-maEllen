@@ -1,0 +1,14 @@
+# add the routes (filters or predicate etc.) to your microservices -- aa
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: tour-route
+          uri: http://tour-serv1:8082
+          # predicate Any url containing tours followed by wild-card
+          predicates:
+            - Path=/tours/**
+        - id: packages-route
+          uri: http://tour-serv1:8082
+          predicates:
+            - Path=/tourPackages/**
